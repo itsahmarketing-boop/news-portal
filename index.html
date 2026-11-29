@@ -43,15 +43,16 @@ function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return LANG==
 function card(it){return '<a class="card" href="'+esc(it.url||("a/"+it.id+".html"))+'">'+thumb(it,0)+'<div class="k">'+esc(catName(it.cat))+'</div><h4>'+esc(tx(it,"title"))+'</h4><p>'+esc(tx(it,"sum")||tx(it,"sub"))+'</p></a>'}
 function render(){
   var d=new Date();document.getElementById("dt").textContent=d.toLocaleDateString(LANG==="en"?"en-GB":"bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+(LANG==="en"?"Dhaka":"ঢাকা");
+  var D=DATA.filter(function(x){return !x.lang||x.lang==="both"||x.lang===LANG;});
   document.querySelectorAll("[data-bn]").forEach(function(e){e.textContent=LANG==="en"?e.getAttribute("data-en"):e.getAttribute("data-bn")});
   var nav=CATS.map(function(c){return '<li><a href="#'+c.k+'" onclick="document.querySelector(\'nav.sec\').classList.remove(\'open\')">'+(LANG==="en"?c.en:c.bn)+"</a></li>"}).join("");document.getElementById("nav").innerHTML=nav;
-  var brk=DATA.filter(function(x){return x.breaking}).concat(DATA).slice(0,6);var one=brk.map(function(it){return "<span>"+esc(tx(it,"title"))+"</span>"}).join("");document.getElementById("tk").innerHTML=one+one;
-  var lead=DATA.filter(function(x){return x.lead})[0]||DATA[0];
+  var brk=D.filter(function(x){return x.breaking}).concat(D).slice(0,6);var one=brk.map(function(it){return "<span>"+esc(tx(it,"title"))+"</span>"}).join("");document.getElementById("tk").innerHTML=one+one;
+  var lead=D.filter(function(x){return x.lead})[0]||D[0];
   if(!lead){document.getElementById("lead").innerHTML='<div class="empty" data-bn="এখনো খবর যোগ করা হয়নি।" data-en="No news added yet.">এখনো খবর যোগ করা হয়নি।</div>';document.getElementById("rail").innerHTML="";document.getElementById("sections").innerHTML="";return}
   document.getElementById("lead").innerHTML='<a href="'+esc(lead.url||("a/"+lead.id+".html"))+'">'+thumb(lead,1)+"</a><h2>"+esc(tx(lead,"title"))+'</h2><p class="dek">'+esc(tx(lead,"sum")||tx(lead,"sub"))+'</p><div class="meta">'+esc(lead.author||"AH Marketing News")+" · "+esc((lead.date||"").slice(0,10))+"</div>";
-  var isl=DATA.filter(function(x){return x.cat==="islam"||x.pinned}).slice(0,5);
+  var isl=D.filter(function(x){return x.cat==="islam"||x.pinned}).slice(0,5);
   document.getElementById("rail").innerHTML="<h3>"+(LANG==="en"?"Islamic Finance":"ইসলামী অর্থনীতি")+' <span class="pin">'+(LANG==="en"?"PINNED":"পিন")+"</span></h3><ul>"+(isl.map(function(it){return "<li><a href=\""+esc(it.url||("a/"+it.id+".html"))+"\">"+esc(tx(it,"title"))+"</a><div class=\"m\">"+esc(catName(it.cat))+" · "+esc((it.date||"").slice(0,10))+"</div></li>"}).join("")||"<li class=\"m\">—</li>")+"</ul>";
-  var sec=CATS.map(function(c){var items=DATA.filter(function(x){return x.cat===c.k}).slice(0,4);if(!items.length)return "";return '<section class="block" id="'+c.k+'"><div class="sh"><h2>'+(LANG==="en"?c.en:c.bn)+'</h2><div class="bar"></div></div><div class="grid">'+items.map(card).join("")+"</div></section>"}).join("");document.getElementById("sections").innerHTML=sec;
+  var sec=CATS.map(function(c){var items=D.filter(function(x){return x.cat===c.k}).slice(0,4);if(!items.length)return "";return '<section class="block" id="'+c.k+'"><div class="sh"><h2>'+(LANG==="en"?c.en:c.bn)+'</h2><div class="bar"></div></div><div class="grid">'+items.map(card).join("")+"</div></section>"}).join("");document.getElementById("sections").innerHTML=sec;
 }
 function L(l){LANG=l;document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l;document.getElementById("bn").classList.toggle("on",l==="bn");document.getElementById("en").classList.toggle("on",l==="en");try{localStorage.setItem("ahlang",l)}catch(e){}render()}
 (function(){var s;try{s=localStorage.getItem("ahlang")}catch(e){}if(!s){try{s=(Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Dhaka"||(navigator.language||"").toLowerCase().indexOf("bn")===0)?"bn":"en"}catch(e){s="bn"}}LANG=s;document.documentElement.setAttribute("data-lang",s);document.getElementById("bn").classList.toggle("on",s==="bn");document.getElementById("en").classList.toggle("on",s==="en");
