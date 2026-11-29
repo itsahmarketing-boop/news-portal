@@ -46,8 +46,9 @@ function render(){
   var D=DATA.filter(function(x){return !x.lang||x.lang==="both"||x.lang===LANG;});
   document.querySelectorAll("[data-bn]").forEach(function(e){e.textContent=LANG==="en"?e.getAttribute("data-en"):e.getAttribute("data-bn")});
   var nav=CATS.map(function(c){return '<li><a href="#'+c.k+'" onclick="document.querySelector(\'nav.sec\').classList.remove(\'open\')">'+(LANG==="en"?c.en:c.bn)+"</a></li>"}).join("");document.getElementById("nav").innerHTML=nav;
-  var brk=D.filter(function(x){return x.breaking}).concat(D).slice(0,6);var one=brk.map(function(it){return "<span>"+esc(tx(it,"title"))+"</span>"}).join("");document.getElementById("tk").innerHTML=one+one;
-  var lead=D.filter(function(x){return x.lead})[0]||D[0];
+  var now=Date.now();var age=function(x){return now-new Date(x.date||x.updatedAt||0).getTime();};var rec=D.filter(function(x){return age(x)<3*864e5;});var pool=rec.length?rec:D.slice(0,6);
+  var brk=pool.filter(function(x){return x.breaking}).concat(pool).slice(0,8);var one=brk.map(function(it){return "<span>"+esc(tx(it,"title"))+"</span>"}).join("");document.getElementById("tk").innerHTML=one+one;
+  var lead=rec.filter(function(x){return x.lead})[0]||rec[0]||D[0];
   if(!lead){document.getElementById("lead").innerHTML='<div class="empty" data-bn="এখনো খবর যোগ করা হয়নি।" data-en="No news added yet.">এখনো খবর যোগ করা হয়নি।</div>';document.getElementById("rail").innerHTML="";document.getElementById("sections").innerHTML="";return}
   document.getElementById("lead").innerHTML='<a href="'+esc(lead.url||("a/"+lead.id+".html"))+'">'+thumb(lead,1)+"</a><h2>"+esc(tx(lead,"title"))+'</h2><p class="dek">'+esc(tx(lead,"sum")||tx(lead,"sub"))+'</p><div class="meta">'+esc(lead.author||"AH Marketing News")+" · "+esc((lead.date||"").slice(0,10))+"</div>";
   var isl=D.filter(function(x){return x.cat==="islam"||x.pinned}).slice(0,5);
