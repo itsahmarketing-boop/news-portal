@@ -1,0 +1,49 @@
+<!doctype html><html lang="bn" data-lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AH Marketing News</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#6d4aff;--deep:#241a52;--mid:#4a2fb0;--gold:#c9a24a;--paper:#f6f5fb;--ink:#16132a;--muted:#6c6886;--line:#e5e2f1}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font-family:"Tiro Bangla","Noto Sans Bengali",system-ui,sans-serif;line-height:1.7}
+html[data-lang="en"] body{font-family:"Inter",system-ui,sans-serif}.wrap{max-width:1140px;margin:0 auto;padding:0 20px}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.top{background:#fff;border-bottom:1px solid var(--line)}.top-in{max-width:1140px;margin:0 auto;padding:8px 20px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid #d9d4ea;border-radius:999px;overflow:hidden}.lang button{border:0;background:transparent;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--muted)}.lang button.on{background:var(--brand);color:#fff}
+.ch{max-width:1140px;margin:0 auto;padding:20px 20px 4px}.ch .home{color:var(--brand);font-weight:600;font-size:13.5px}.ch h1{margin:6px 0 0;font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:clamp(26px,5vw,40px);color:var(--deep)}html[data-lang="en"] .ch h1{font-family:"Inter",sans-serif}
+.ham{display:none;border:0;background:var(--mid);color:#fff;font-size:15px;font-weight:600;cursor:pointer;padding:10px 20px;width:100%;text-align:left}
+nav.sec{position:sticky;top:0;z-index:20;background:var(--mid);margin-top:12px}nav.sec ul{list-style:none;margin:0 auto;padding:0 20px;max-width:1140px;display:flex;gap:2px;overflow-x:auto}nav.sec a{display:block;padding:12px 15px;font-size:14px;font-weight:600;white-space:nowrap;color:#e4dffb;border-bottom:3px solid transparent}nav.sec a.on,nav.sec a:hover{color:#fff;border-color:var(--gold)}
+@media(max-width:700px){.ham{display:block}nav.sec ul{flex-direction:column;gap:0;padding:0;max-height:0;overflow:hidden;transition:max-height .28s ease}nav.sec.open ul{max-height:82vh}nav.sec a{padding:13px 20px;border-bottom:1px solid rgba(255,255,255,.12)}}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,var(--deep),var(--brand))}.thumb img{width:100%;height:100%;object-fit:cover}.thumb.noimg img{display:none}.thumb .mk{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-family:Georgia,serif;letter-spacing:.2em;font-weight:700;font-size:12px;opacity:.6}.thumb.noimg .mk{display:flex}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:22px 0 36px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card .k{font-size:11px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.05em;margin-top:9px}.card h4{font-size:16px;font-weight:600;line-height:1.35;margin:5px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0}.card .dt{font-size:11.5px;color:var(--muted);margin-top:6px}
+.empty{padding:50px 0;text-align:center;color:var(--muted)}
+footer{background:var(--deep);color:#cfc8ea;margin-top:20px;padding:24px 0}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}footer a{color:#cfc8ea}
+</style></head><body>
+<div class="top"><div class="top-in"><span id="dt"></span><span class="lang"><button id="bn" class="on" onclick="L('bn')">বাংলা</button><button id="en" onclick="L('en')">English</button></span></div></div>
+<div class="ch"><a class="home" href="./">← <span data-bn="সব খবর / হোম" data-en="All news / Home">সব খবর / হোম</span></a><h1 id="ctitle">—</h1></div>
+<button class="ham" onclick="document.querySelector('nav.sec').classList.toggle('open')">☰ <span data-bn="বিভাগ" data-en="Sections">বিভাগ</span></button>
+<nav class="sec"><ul id="nav"></ul></nav>
+<main class="wrap"><div class="grid" id="grid"></div><div class="empty" id="empty" style="display:none"></div></main>
+<footer><div class="wrap"><span data-bn="© এএইচ মার্কেটিং নিউজ" data-en="© AH Marketing News">© এএইচ মার্কেটিং নিউজ</span><a href="./" data-bn="হোম" data-en="Home">হোম</a></div></footer>
+<script>
+var CATS=[{k:"national",bn:"জাতীয়",en:"National"},{k:"economy",bn:"অর্থনীতি",en:"Economy"},{k:"islam",bn:"ইসলাম",en:"Islam"},{k:"world",bn:"বিশ্ব",en:"World"},{k:"business",bn:"ব্যবসা",en:"Business"},{k:"tech",bn:"প্রযুক্তি",en:"Technology"},{k:"sports",bn:"খেলা",en:"Sports"}];
+var LANG="bn",DATA=[],CAT="national";
+var COVER={national:"https://commons.wikimedia.org/wiki/Special:FilePath/Jatiyo_Sangshad_Bhaban_%28Roehl%29.jpg?width=800",economy:"https://commons.wikimedia.org/wiki/Special:FilePath/Sena-Kalyan-Bhaban.jpg?width=800",business:"https://commons.wikimedia.org/wiki/Special:FilePath/City_Center%2C_Motijheel%2C_Dhaka_%2828568173271%29.jpg?width=800",islam:"https://commons.wikimedia.org/wiki/Special:FilePath/Baitul_Mokarrom_National_Mosque%2C_Dhaka.jpg?width=800"};
+var DEFCOVER="https://commons.wikimedia.org/wiki/Special:FilePath/Dhaka_City_%2834799050965%29.jpg?width=800";
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function tx(it,f){return LANG==="en"?(it[f+"En"]||it[f+"Bn"]||""):(it[f+"Bn"]||it[f+"En"]||"")}
+function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return LANG==="en"?CATS[i].en:CATS[i].bn;return k}
+function thumb(it){var img=it.img?("/"+it.img):(COVER[it.cat]||DEFCOVER);return '<div class="thumb"><img src="'+esc(img)+'" onerror="this.closest(\'.thumb\').classList.add(\'noimg\')" alt=""><div class="mk">AH MARKETING</div></div>'}
+function card(it){return '<a class="card" href="'+esc(it.url||("a/"+it.id+".html"))+'">'+thumb(it)+'<div class="k">'+esc(catName(it.cat))+'</div><h4>'+esc(tx(it,"title"))+'</h4><p>'+esc(tx(it,"sum")||tx(it,"sub"))+'</p><div class="dt">'+esc((it.date||"").slice(0,10))+'</div></a>'}
+function param(n){var m=new RegExp("[?&]"+n+"=([^&]+)").exec(location.search);return m?decodeURIComponent(m[1]):"";}
+function render(){
+  var d=new Date();document.getElementById("dt").textContent=d.toLocaleDateString(LANG==="en"?"en-GB":"bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+(LANG==="en"?"Dhaka":"ঢাকা");
+  document.querySelectorAll("[data-bn]").forEach(function(e){e.textContent=LANG==="en"?e.getAttribute("data-en"):e.getAttribute("data-bn")});
+  document.getElementById("ctitle").textContent=catName(CAT);document.title=catName(CAT)+" — AH Marketing News";
+  var nav=CATS.map(function(c){return '<li><a href="category.html?c='+c.k+'" class="'+(c.k===CAT?"on":"")+'">'+(LANG==="en"?c.en:c.bn)+"</a></li>"}).join("");document.getElementById("nav").innerHTML=nav;
+  var D=DATA.filter(function(x){return (!x.lang||x.lang==="both"||x.lang===LANG)&&x.cat===CAT;});
+  if(!D.length){document.getElementById("grid").innerHTML="";var e=document.getElementById("empty");e.style.display="block";e.textContent=LANG==="en"?"No news in this section yet.":"এই বিভাগে এখনো খবর নেই।";return;}
+  document.getElementById("empty").style.display="none";document.getElementById("grid").innerHTML=D.map(card).join("");
+}
+function L(l){LANG=l;document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l;document.getElementById("bn").classList.toggle("on",l==="bn");document.getElementById("en").classList.toggle("on",l==="en");try{localStorage.setItem("ahlang",l)}catch(e){}render()}
+(function(){CAT=param("c")||"national";var s;try{s=localStorage.getItem("ahlang")}catch(e){}if(!s){try{s=(Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Dhaka")?"bn":"en"}catch(e){s="bn"}}LANG=s;document.documentElement.setAttribute("data-lang",s);document.getElementById("bn").classList.toggle("on",s==="bn");document.getElementById("en").classList.toggle("on",s==="en");
+fetch("/news.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){DATA=j||[];render()}).catch(function(){DATA=[];render()})})();
+</script></body></html>
